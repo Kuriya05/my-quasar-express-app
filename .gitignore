@@ -4,43 +4,48 @@ npm-debug.log*
 yarn-debug.log* 
 yarn-error.log* 
 yarn.lock 
-package-lock.json 
 .pnpm-debug.log*
+
 # Environment variables 
 .env 
-.env.local 
-.env.*.local 
-.env.production 
-.env.development 
+.env.*
+!.env.example
+
 # Docker 
 .docker/ 
 docker-compose.override.yml 
+
 # Build outputs 
 dist/ 
 build/ 
 .nuxt/ 
 .output/ 
 .quasar/ 
+
 # Logs 
-logs 
+logs/ 
 *.log 
 npm-debug.log* 
 yarn-debug.log* 
 yarn-error.log* 
 lerna-debug.log* 
+
 # Runtime data 
 pids 
 *.pid 
 *.seed 
 *.pid.lock 
+
 # Coverage directory used by tools like istanbul coverage/ 
 *.lcov 
+
 # IDE / Editor 
 .vscode/ 
 .idea/ 
 *.swp 
 *.swo 
 *~ 
+
 # OS 
 .DS_Store
 .DS_Store? 
@@ -49,10 +54,12 @@ pids
 .Trashes 
 ehthumbs.db 
 Thumbs.db 
+
 # Temporary folders 
 tmp/ 
 temp/ 
+
 # Quasar specific 
 .quasar/ 
 src-cordova/ 
-src-capacitor/ 
+src-capacitor/
