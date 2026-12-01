@@ -1,27 +1,15 @@
-# Stage 1: Build
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS deps
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-# Stage 2: Production
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
-
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nextjs -u 1001
-
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=nextjs:nodejs /app/package*.json ./
-COPY --from=builder --chown=nextjs:nodejs /app/src ./src
-COPY --from=builder --chown=nextjs:nodejs /app/healthcheck.js ./healthcheck.js
-
-USER nextjs
+ENV PORT=3000
+COPY --from=deps /app/node_modules ./node_modules
+COPY server.js ./
 EXPOSE 3000
-
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node healthcheck.js
-
-CMD ["node", "src/index.js"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/api/health').then(res => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"]
+CMD ["node", "server.js"]
