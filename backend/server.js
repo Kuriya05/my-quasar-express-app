@@ -15,6 +15,10 @@ app.get('/api/demo', async (_req, res, next) => {
   try {
     await appendFile(accessLog, `${new Date().toISOString()} GET /api/demo\n`)
     res.json({
+      student: {
+        name: 'กุริญา ทาเทร์',
+        code: '6704101310',
+      },
       git: {
         title: 'Advanced Git Workflow',
         detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request',
